@@ -1,0 +1,114 @@
+:root{
+    --bg-color:      #F2F0EB;
+    --surface:       #FFFFFF;
+    --surface2:      #F7F5F0;
+    --border:        #E0DDD5;
+    --accent-color:  #E8C97A;
+    --accent2:       #C45C3A;
+    --text-color:    #1A1C22;
+    --muted:         #8A8D99;
+    --danger:        #E05555;
+}
+
+[data-theme='dark'] {
+   --bg-color:   #080A0F;
+    --surface:    #0E1118;
+    --surface2:   #141720;
+    --border:     #1C2030;
+    --text-color: #F7F5F0;
+    --muted:      #5A6070;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  transition: background-color 0.3s ease;
+}
+
+.sidebar {
+    position: fixed;
+    left: 0; top: 0; bottom: 0;
+    width: 72px;
+    background: var(--text-color);
+    border-right: 2px solid var(--accent-color);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 28px 0;
+    gap: 10px;
+    z-index: 100;
+}
+
+.logo-mark {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 2px;
+    color: var(--accent-color);
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    transform: rotate(180deg);
+    margin-bottom: auto;
+    user-select: none;
+}
+
+.nav-icon {
+    width: 44px; height: 44px;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+    color: var(--muted);
+    font-size: 20px;
+}
+.nav-icon:hover, .nav-icon.active, .avatar:hover {
+    background: var(--accent-color);
+    color: var(--bg-color);
+}
+.nav-icon svg { width: 22px; height: 22px; }
+
+.nav-divider {
+    width: 32px; height: 1px;
+    background: var(--border);
+    margin: 10px 0;
+}
+
+.avatar {
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+    cursor: pointer;
+    margin-top: auto;
+}
+
+.toast {
+    position: fixed;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%) translateY(16px);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text-color);
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-size: 13px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s, transform 0.2s;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+.toast svg {
+    color: #4CAF50;
+    flex-shrink: 0;
+}
